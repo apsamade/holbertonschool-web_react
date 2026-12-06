@@ -5,19 +5,9 @@ const { CleanWebpackPlugin } = require('clean-webpack-plugin');
 module.exports = {
   mode: 'development',
   entry: {
-    header: {
-      import: './modules/header/header.js',
-      dependOn: 'shared',
-    },
-    body: {
-      import: './modules/body/body.js',
-      dependOn: 'shared',
-    },
-    footer: {
-      import: './modules/footer/footer.js',
-      dependOn: 'shared',
-    },
-    shared: ['jquery', 'lodash'],
+    header: './modules/header/header.js',
+    body: './modules/body/body.js',
+    footer: './modules/footer/footer.js',
   },
   output: {
     filename: '[name].bundle.js',
@@ -30,6 +20,7 @@ module.exports = {
     open: true,
   },
   optimization: {
+    runtimeChunk: 'single',
     splitChunks: {
       chunks: 'all',
     },

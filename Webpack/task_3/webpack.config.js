@@ -20,19 +20,12 @@ module.exports = {
     open: true,
   },
   optimization: {
-    runtimeChunk: 'single',
     splitChunks: {
       chunks: 'all',
     },
   },
-  performance: {
-    maxAssetSize: 1000000,
-    maxEntrypointSize: 1000000,
-  },
   plugins: [
-    new HtmlWebpackPlugin({
-      title: 'Holberton Dashboard',
-    }),
+    new HtmlWebpackPlugin(),
     new CleanWebpackPlugin(),
   ],
   module: {
